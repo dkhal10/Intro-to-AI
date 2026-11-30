@@ -1,0 +1,28 @@
+My agent evaluates the board by looking at all 69 possible groups of four cells, including horizontal, vertical, and diagonal combinations. 
+I assigned different values depending on how many chips a player has in an unblocked group. 
+One chip is worth 1 point, two chips are worth 8 points, and three chips are worth 40 points. 
+The agent also receives 3 additional points for each chip in the center column since the center provides more opportunities to connect four chips.
+I used the evaluate_board() function to calculate these scores instead of creating separate functions for winning and blocking, since Minimax already considers both situations.
+
+I then created a testing function that automatically plays 100 games against the random agent. 
+I also alternated which agent went first to make the testing fair. 
+At a search depth of 1, my agent won 98 out of 100 games. 
+At search depths of 2 and 4, my agent won all 100 games in each test. 
+These results show that increasing the search depth helped improve the agent's performance against the random agent.
+
+Alpha-Beta pruning does not guarantee that the agent will win because it only reduces the number of branches that Minimax needs to explore. 
+Since my agent has a limited search depth, it cannot always predict what will happen later in the game. 
+A move that currently looks good according to the heuristic might eventually lead to a loss and get stuck. 
+Increasing the search depth allows the agent to consider more future moves, but it also increases the execution time.
+
+During my testing, the agent lost two games when using a search depth of 1. 
+However, when I increased the search depth to 2 and 4, the agent did not lose or draw any of the 100 games at either depth.
+Although the agent achieved a 100% win rate in these tests, this does not mean that it will never lose against a stronger opponent.
+
+My solution builds on the original Connect Four code by using Minimax with Alpha-Beta pruning instead of randomly selecting a column. 
+The creative part of my solution is its ability to recognize double traps. 
+The heuristic gives 80 additional points for each immediately playable winning column and another 250 points when there are two or more winning columns. 
+It also subtracts these points when the opponent has similar opportunities. 
+This encourages the agent to create situations where the opponent cannot block both winning moves in a single turn. 
+The agent also checks whether an empty position is actually reachable when dropping a chip. 
+By combining these heuristics with Alpha-Beta pruning, the agent can plan ahead, recognize threats, and make more effective decisions.
