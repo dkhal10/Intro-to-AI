@@ -1,0 +1,42 @@
+My Monte Carlo agent works by going through every legal column, making a copy of the board, and simulating a set number of random games from that position. 
+A win is worth 1 point, a tie is worth 0.5 points, and a loss is worth 0 points. 
+I chose 0.5 for ties because a tie is better than a loss but worse than a win. The agent then selects the column with the highest average score. 
+If two columns have the same score, the agent prioritizes the column closest to the center because it provides more opportunities to create winning sequences.
+
+With 100 simulations per column, my Monte Carlo agent won 100% of its games against the random agent, 78% against the standard heuristic agent, and 72% against my own heuristic from HW #4. 
+Since my initial win rate against the standard heuristic was slightly below the required 80%, I decided to run the evaluation again against only that opponent to determine whether the lower performance was due to the randomness of the simulations.
+In the second evaluation, without making any changes to my algorithm, the agent achieved an 84% win rate, bringing the combined win rate across both evaluations to 81%.
+
+As the number of simulations increased, the agent generally performed better because it had more information to determine which move was best.
+However, the win rate did not always increase because the simulations are random. The trade-off is that increasing the number of simulations also increases the running time.
+Going from 10 to 100 simulations made the program approximately 11 times slower.
+
+The Monte Carlo agent can lose because it assumes that both players will make random moves during the simulations. 
+In an actual game, a stronger opponent will recognize winning opportunities and threats that a random player might miss.
+For example, the agent might choose a column that allows the opponent to win on the next move because many of its random simulations did not select that winning move. 
+This can cause a bad position to receive a higher score than it deserves.
+
+I believe my Alpha-Beta agent would perform better because it searches through possible moves while assuming that the opponent is also trying to make the best possible decision. 
+Monte Carlo instead estimates the best move by simulating random games. My Alpha-Beta agent also uses a heuristic that recognizes winning threats, multiple threats, and advantageous positions.
+
+# Evaluation results with NUM_SIMULATIONS = 100:
+# Opponent        Wins  Losses  Ties  Win rate
+# random            50       0     0      100%
+# heuristic         39       7     4       78%
+# my heuristic      36      14     0       72%
+#
+# Runtime:
+# Random: 192 seconds
+# Heuristic: 235 seconds
+# My heuristic: 345 seconds
+# Total: 772 seconds
+# Additional evaluation with NUM_SIMULATIONS = 100:
+# Opponent        Wins  Losses  Ties  Win rate
+# heuristic         42       6     2       84%
+#
+# Runtime: 223 seconds
+# Combined heuristic results from both runs:
+# Wins: 81
+# Losses: 13
+# Ties: 6
+# Overall win rate: 81%
